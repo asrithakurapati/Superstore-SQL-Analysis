@@ -61,7 +61,6 @@ SELECT *
 FROM orders
 WHERE sales > 1000;
 
--- Key Finding: 1,862 order records have sales greater than $1,000 in the reference dataset.
 
 
 -- 8. Get All Orders from the West Region Where Profit Is Greater Than $100
@@ -71,8 +70,6 @@ FROM orders
 WHERE region = 'West'
   AND profit > 100;
 
--- Key Finding: 1,149 order records from the West region have a profit greater than $100 per record.
-
 
 -- 9. Get All Orders in the Technology or Furniture Category
 
@@ -80,7 +77,6 @@ SELECT *
 FROM orders
 WHERE category IN ('Technology', 'Furniture');
 
--- Key Finding: 5,009 order records belong to the Technology or Furniture categories.
 
 
 -- 10. Get All Orders Where Discount Is Between 0.2 and 0.4
@@ -89,7 +85,6 @@ SELECT *
 FROM orders
 WHERE discount BETWEEN 0.2 AND 0.4;
 
--- Key Finding: 3,421 order records have discounts between 20% and 40%.
 
 
 -- 11. Get All Orders Where customer_id Starts with 'AA'
@@ -98,7 +93,6 @@ SELECT *
 FROM orders
 WHERE customer_id LIKE 'AA%';
 
--- Key Finding: 37 order records belong to customers whose IDs start with 'AA'.
 
 
 -- 12. Get All Orders Where Discount Is Missing
@@ -131,7 +125,7 @@ SELECT
     COUNT(*) AS num_orders
 FROM orders;
 
--- Key Finding: The Superstore dataset generated $2,297,200.86 in total sales across 9,994 order records, with an average profit of $28.66 per record.
+-- Key Finding: The Superstore dataset generated $2,297,201.07 in total sales across 9,994 order records, with an average profit of $28.66 per record.
 
 
 -- 15. Get the Total Sales and Number of Orders for Each Region
@@ -143,7 +137,7 @@ SELECT
 FROM orders
 GROUP BY region;
 
--- Key Finding: The West region leads with $725,457.82 in sales across 3,203 order records, followed by the East region.
+-- Key Finding: The West region leads with $725,457.93 in sales across 3,203 order records, followed by the East region.
 
 
 -- 16. Get the Average Profit for Each Category, Sorted from Highest to Lowest
@@ -155,7 +149,7 @@ FROM orders
 GROUP BY category
 ORDER BY avg_profit DESC;
 
--- Key Finding: Technology has the highest average profit ($51.22), while Furniture has the lowest average profit ($5.19).
+-- Key Finding: Technology has the highest average profit per order record ($78.75), while Furniture has the lowest ($8.70).
 
 
 -- 17. Get the Total Sales for Each Region and Category Combination
@@ -168,6 +162,8 @@ FROM orders
 GROUP BY region, category
 ORDER BY region, total_sales DESC;
 
+-- Key Findings: Technology leads in sales across the Central ($170,416.29), East ($264,974.04), and South ($148,771.91) regions. In the West, Furniture leads with $252,612.87, narrowly ahead of Technology.
+
 
 -- 18. Get the Regions Where Total Sales Are Greater Than $500,000
 
@@ -178,7 +174,7 @@ FROM orders
 GROUP BY region
 HAVING SUM(sales) > 500000;
 
--- Key Finding: West, East, and Central each generated more than $500,000 in sales. The South region did not meet this threshold.
+-- Key Finding: West, East, and Central are the three regions with total sales exceeding $500,000. The West region leads with $725,457.93, while the Central region narrowly exceeds the threshold with $501,239.88.
 
 
 -- 19. Get Sub-Categories Where Average Discount Is Above 0.3, Sorted by Average Discount
@@ -191,7 +187,7 @@ GROUP BY sub_category
 HAVING AVG(discount) > 0.3
 ORDER BY avg_discount DESC;
 
--- Key Finding: Tables has the highest average discount (0.39), followed by Bookcases (0.36) and Supplies (0.35).
+-- Key Finding: Binders has the highest average discount (37.23%), followed by Machines (30.61%). These are the only two subcategories with an average discount greater than 30%.
 
 
 -- 20. Get All Orders with the Matching Customer Name
@@ -245,7 +241,7 @@ INNER JOIN customers c
 GROUP BY c.customer_name
 ORDER BY total_sales DESC;
 
--- Key Finding: Sean Miller has the highest total sales ($25,043.05) across 9 order records in the reference dataset.
+-- Key Finding: Sean Miller has the highest total sales ($25,043.07) across 15 order records, followed by Tamara Chand with $19,052.22.
 
 
 -- 24. Get Number of Orders and Total Sales for Each Product Category Using the Products Table
@@ -260,8 +256,7 @@ INNER JOIN products p
 GROUP BY p.category
 ORDER BY total_sales DESC;
 
--- Key Finding: Technology generates the highest total sales ($836,154.03), while Office Supplies has the highest order record count (6,026).
-
+-- Key Finding: Technology generates the highest total sales ($836,154.10) across 1,847 order records, followed by Furniture ($741,999.98) and Office Supplies ($719,046.99).
 
 -- =====================================================
 -- ADVANCED LEVEL - WINDOW FUNCTIONS
@@ -281,7 +276,7 @@ JOIN customers c
     ON o.customer_id = c.customer_id
 GROUP BY c.customer_name;
 
--- Key Finding: Sean Miller ranks first with total sales of $25,043.05, followed by Tamara Chand with $19,052.22.
+-- Key Finding: Sean Miller ranks first with total sales of $25,043.07, followed by Tamara Chand with $19,052.22.
 
 
 -- 26. Assign a Row Number to Each Order Within Each Region, Ordered by Sales Highest to Lowest
@@ -313,7 +308,6 @@ FROM (
 ) ranked
 WHERE row_num <= 3;
 
--- Key Finding: The query returns 12 rows, identifying the top 3 orders from each of the 4 regions.
 
 
 -- 28. Show Each Order's Sales and the Previous Order's Sales, Ordered by Date
@@ -344,7 +338,6 @@ SELECT
     ) AS running_total
 FROM orders;
 
--- Key Finding: The running total resets for each region. For example, Central's first few running totals are $209.94, $317.47, $485.37, and $2,734.47.
 
 
 -- =====================================================
@@ -374,8 +367,7 @@ JOIN top_region t
     ON o.region = t.region
 WHERE o.category = 'Technology';
 
--- Key Finding: West is the highest-performing region with $725,457.82 in total sales. It has 412 Technology order records.
-
+-- Key Finding: West is the highest-performing region with $725,457.93 in total sales. It has 559 Technology order records.
 
 -- 31. Find All Customers with Total Sales Above $5,000, Then Get Their 10 Most Recent Orders
 
@@ -427,10 +419,11 @@ FROM region_sales r
 CROSS JOIN company_total c
 ORDER BY r.total_sales DESC;
 
--- Key Finding: West contributes the highest share of company sales (31.58%), while South contributes the lowest (17.05%).
+-- Key Finding: The West region contributes the largest share of company sales (31.58%), followed by East (29.55%), Central (21.82%), and South (17.05%).
 
 
 -- =====================================================
 -- END OF BUSINESS ANALYSIS
 -- =====================================================
+
 
