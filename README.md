@@ -1,84 +1,94 @@
 # Superstore SQL Analysis
 
-## 1. Project Overview
+A mini project focused on analyzing retail sales data using MySQL to identify business insights through SQL queries.
 
-This project analyses the Sample Superstore retail dataset using MySQL to explore sales, profit, customer behaviour, product performance, and regional trends.
+## Project Overview
 
-## 2. Business Objectives
+This project explores the Sample Superstore dataset to understand sales, profit, customer purchasing patterns, product performance, and regional trends.
 
-- Analyse overall sales and profit.
-- Identify top-performing regions and product categories.
-- Identify high-value customers.
-- Examine sales and profitability trends.
-- Answer business questions using SQL.
+The analysis uses SQL queries of varying difficulty levels, from basic filtering and aggregation to joins, subqueries, Common Table Expressions (CTEs), and window functions.
 
-## 3. Database Description
+## Project Objectives
 
-**Database:** `superstore_db`
+- Analyze overall sales and profit performance.
+- Compare sales across regions and product categories.
+- Identify top-performing customers and products.
+- Examine discounts and their impact on profitability.
+- Practice SQL concepts through business-oriented questions.
 
-The database contains three main tables:
+## Dataset
 
-- `customers` – Customer information.
-- `products` – Product details.
-- `orders` – Order and sales transactions.
+The project uses the Sample Superstore dataset.
 
-**Dataset size:** 9,994 order records, 793 customers, and 1,862 products.
+- **Order records:** 9,994
+- **Customers:** 793
+- **Products:** 1,862
 
-## 4. Tools and Technologies
+The dataset contains information about orders, customers, products, sales, discounts, and profits.
+
+## Tools & Technologies
 
 - MySQL
-- MySQL Workbench 8.0
+- MySQL Workbench
 - SQL
 - GitHub
 
-## 5. Database Schema
+## Dataset
 
-The database consists of three related tables connected through primary and foreign keys.
+The project uses the **Sample Superstore** dataset, which contains retail order information, including customers, products, sales, discounts, and profits.
 
-![Database ERD](images/erd.png)
+- **Dataset source:** [Sample Superstore Dataset - Kaggle](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final)
+- **Order records:** 9,994
+- **Customers:** 793
+- **Products:** 1,862
 
-## 6. SQL Analysis and Concepts
+The dataset is used for SQL-based data exploration and business analysis.
 
-A total of 32 SQL questions were analysed using:
+## SQL Concepts Used
 
-- Filtering, sorting, and aggregate functions
+- SELECT, WHERE, ORDER BY
+- Aggregate functions
 - GROUP BY and HAVING
-- Joins and subqueries
+- Joins
+- Subqueries
 - Common Table Expressions (CTEs)
 - Window functions
-- Ranking and running totals
-- Date functions
+- RANK(), ROW_NUMBER(), LAG()
+- Running totals and sales contribution analysis
 
-## 7. Key Business Findings
+## Key Business Insights
 
-- Total sales: **$2,297,200.86**
-- Highest-selling region: **West – $725,457.82**
-- Highest-selling category: **Technology – $836,154.03**
-- Highest average profit: **Technology – $51.22**
-- Top customer: **Sean Miller – $25,043.05**
-- West contributed **31.58%** of total sales.
+- **Total Sales:** $2,297,201.07
+- **Highest-Selling Region:** West - $725,457.93
+- **Highest-Selling Category:** Technology - $836,154.10
+- **Top Customer:** Sean Miller - $25,043.07 in sales
+- **West Region Contribution:** 31.58% of total sales
 
-## 8. Project Structure
+## Project Structure
 
 ```text
 Superstore-SQL-Analysis/
 │
-├── README.md
+├── data/
+│   └── Sample - Superstore.csv
+│
+├── images/
+│   └── erd.png
+│
 ├── sql/
 │   ├── 01_create_database.sql
 │   ├── 02_data_validation.sql
 │   └── 03_business_analysis.sql
 │
-└── images/
-    └── erd.png
+└── README.md
 ```
 
-## 9. Author
+## Author
 
-**Asritha Kurapati**
-
-B.Tech – Computer Science and Engineering  
+**Asritha Kurapati**  
+B.Tech Computer Science and Engineering  
 Sree Venkateswara College of Engineering | 2027
 
-GitHub: https://github.com/asrithakurapati
-LinkedIn : https://www.linkedin.com/in/asritha-kurapati/
+---
+
+*This mini project was developed as part of my learning journey in SQL and Data Analytics.*
