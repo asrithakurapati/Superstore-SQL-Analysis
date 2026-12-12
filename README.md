@@ -18,23 +18,6 @@ The analysis uses SQL queries of varying difficulty levels, from basic filtering
 
 ## Dataset
 
-The project uses the Sample Superstore dataset.
-
-- **Order records:** 9,994
-- **Customers:** 793
-- **Products:** 1,862
-
-The dataset contains information about orders, customers, products, sales, discounts, and profits.
-
-## Tools & Technologies
-
-- MySQL
-- MySQL Workbench
-- SQL
-- GitHub
-
-## Dataset
-
 The project uses the **Sample Superstore** dataset, which contains retail order information, including customers, products, sales, discounts, and profits.
 
 - **Dataset source:** [Sample Superstore Dataset - Kaggle](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final)
@@ -43,6 +26,13 @@ The project uses the **Sample Superstore** dataset, which contains retail order 
 - **Products:** 1,862
 
 The dataset is used for SQL-based data exploration and business analysis.
+
+## Tools & Technologies
+
+- MySQL
+- MySQL Workbench
+- SQL
+- GitHub
 
 ## SQL Concepts Used
 
